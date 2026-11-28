@@ -1,0 +1,445 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --font-sans: "PingFang SC", "Microsoft YaHei", "Inter", system-ui, -apple-system, sans-serif;
+    --font-mono: "JetBrains Mono", "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    overflow: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+    font-family: var(--font-mono);
+  }
+}
+
+/* 极简轻量滚动条 */
+.wd-root ::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+.wd-root ::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.wd-root ::-webkit-scrollbar-thumb {
+  background: rgba(146, 149, 154, 0.22);
+  border-radius: 9999px;
+}
+
+.wd-root ::-webkit-scrollbar-thumb:hover {
+  background: rgba(146, 149, 154, 0.4);
+}
+
+/* 公告原句高亮（克制无发光扩散） */
+@keyframes wdQuotePulse {
+  0% {
+    background-color: rgba(245, 158, 11, 0.32);
+  }
+  100% {
+    background-color: rgba(245, 158, 11, 0.16);
+  }
+}
+
+.wd-root .ai-quote-highlight {
+  animation: wdQuotePulse 1.2s var(--wd-ease-standard) forwards;
+  border-radius: 4px;
+  padding: 2px 5px;
+  border-left: 2px solid #f59e0b;
+}
+
+/* 独立版与插件共用主题映射；插件仅增加 Shadow DOM 作用域前缀。 */
+.wd-root {
+  --wd-canvas: #0a0b0d;
+  --wd-panel: #111317;
+  --wd-recess: #161920;
+  --wd-unread: #131b26;
+  --wd-grid: #1e222b;
+  --wd-border: rgba(255, 255, 255, 0.08);
+  --wd-outline: rgba(255, 255, 255, 0.16);
+  --wd-accent: #38bdf8;
+  --wd-border-strong: rgba(255, 255, 255, 0.24);
+  --wd-surface-active: #20242c;
+  --wd-divider: rgba(255, 255, 255, 0.08);
+  --wd-hover: #20232a;
+  --wd-raised: #262931;
+  --wd-overlay: rgba(17, 19, 23, 0.95);
+  --wd-ink: #ececee;
+  --wd-body: #c3c5cb;
+  --wd-muted: #959aa5;
+  background-color: var(--wd-canvas);
+  color: var(--wd-ink);
+  color-scheme: dark;
+}
+
+.wd-root input[type="checkbox"] {
+  accent-color: var(--wd-ink);
+  cursor: pointer;
+}
+
+/* 零灰块 1px 细线网格：空余格永远保持纯面板底色，末列/末行多出的 1px 由外层裁切 */
+.wd-root .wd-hairline-grid-wrap {
+  overflow: hidden;
+  background-color: var(--wd-panel);
+}
+
+.wd-root .wd-hairline-grid {
+  background-color: var(--wd-panel) !important;
+  gap: 0 !important;
+  margin-right: -1px;
+  margin-bottom: -1px;
+}
+
+.wd-root .wd-hairline-grid > * {
+  border-right: 1px solid var(--wd-border);
+  border-bottom: 1px solid var(--wd-border);
+}
+
+.wd-root.wd-light {
+  --wd-canvas: #f7f7f5;
+  --wd-panel: #ffffff;
+  --wd-recess: #f2f2ef;
+  --wd-unread: #f0f9ff;
+  --wd-grid: #e6e6e2;
+  --wd-border: #e6e6e2;
+  --wd-outline: #e6e6e2;
+  --wd-accent: #0369a1;
+  --wd-border-strong: #c8c8c0;
+  --wd-surface-active: #ebebE6;
+  --wd-divider: #ecece8;
+  --wd-hover: #eeeeea;
+  --wd-raised: #e6e6e2;
+  --wd-overlay: rgba(255, 255, 255, 0.96);
+  --wd-ink: #111318;
+  --wd-body: #374151;
+  --wd-muted: #606773;
+  color-scheme: light;
+}
+
+.wd-root .wd-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.25rem;
+  white-space: nowrap;
+  border: 1px solid var(--wd-border-strong);
+  border-radius: 9999px;
+  padding: 0.125rem 0.5rem;
+  background-color: var(--wd-panel);
+  color: var(--wd-ink);
+  font-weight: 500;
+}
+
+.wd-root .wd-action:hover:not(:disabled) {
+  background-color: var(--wd-surface-active);
+}
+
+.wd-root .wd-action:disabled {
+  opacity: 0.5;
+}
+
+.wd-root .wd-action:focus-visible,
+.wd-root .wd-source-grid button:focus-visible {
+  outline: 2px solid var(--wd-accent);
+  outline-offset: 1px;
+}
+
+.wd-root .wd-source-grid button {
+  border-color: var(--wd-ink);
+  background-color: var(--wd-ink);
+  color: var(--wd-panel);
+  font-weight: 600;
+}
+
+.wd-root .wd-source-grid button:enabled:hover {
+  background-color: var(--wd-ink);
+  opacity: 0.85;
+}
+
+/* 保留既有 Tailwind 类名，把硬编码色映射到主题表面。 */
+.wd-root .bg-\[\#090d14\],
+.wd-root .bg-\[\#090e17\],
+.wd-root .bg-\[\#0b0f16\] {
+  background-color: var(--wd-canvas);
+}
+
+.wd-root .bg-\[\#0b111c\],
+.wd-root .bg-\[\#0b111d\],
+.wd-root .bg-\[\#0c121e\],
+.wd-root .bg-\[\#0c1320\],
+.wd-root .bg-\[\#0d1421\],
+.wd-root .bg-\[\#0d1523\],
+.wd-root .bg-\[\#0d1524\],
+.wd-root .bg-\[\#0e1624\],
+.wd-root .bg-\[\#0f1727\],
+.wd-root .bg-\[\#111927\],
+.wd-root .bg-\[\#111929\],
+.wd-root .bg-\[\#111a2a\] {
+  background-color: var(--wd-panel);
+}
+
+.wd-root .bg-\[\#0a101b\],
+.wd-root .bg-\[\#0d121b\],
+.wd-root .bg-\[\#10151e\],
+.wd-root .bg-slate-800,
+.wd-root .bg-slate-800\/40,
+.wd-root .bg-slate-800\/70,
+.wd-root .bg-slate-800\/80,
+.wd-root .bg-slate-900,
+.wd-root .bg-slate-900\/50,
+.wd-root .bg-slate-900\/60,
+.wd-root .bg-slate-900\/70,
+.wd-root .bg-slate-900\/80 {
+  background-color: var(--wd-recess);
+}
+
+.wd-root .bg-\[\#0a1220\] {
+  background-color: var(--wd-unread);
+}
+
+.wd-root .bg-slate-800\/50,
+.wd-root .bg-slate-800\/60 {
+  background-color: var(--wd-grid);
+}
+
+.wd-root .bg-slate-700,
+.wd-root .bg-slate-700\/80 {
+  background-color: var(--wd-raised);
+}
+
+.wd-root .bg-\[\#0b1220\]\/95 {
+  background-color: var(--wd-overlay);
+}
+
+.wd-root.wd-light .bg-\[\#0b1220\]\/95 {
+  box-shadow: 0 4px 16px rgba(17, 19, 24, 0.08);
+}
+
+.wd-root.wd-light .bg-sky-500\/15 {
+  background-color: #e0f2fe;
+}
+
+.wd-root.wd-light .bg-sky-500\/10 {
+  background-color: #f0f9ff;
+}
+
+/* 保留交互边框颜色。Tailwind v4 把 divide 边框绘制在非末项上。 */
+.wd-root :is(.border-slate-800, [class^="border-slate-800/"], [class*=" border-slate-800/"]):not(:where(.focus\:border-sky-500\/70:focus, .hover\:border-rose-500\/40:hover, .hover\:border-sky-400:hover, .hover\:border-sky-500\/50:hover)) {
+  border-color: var(--wd-border);
+}
+
+.wd-root :is(.border-slate-700, [class^="border-slate-700/"], [class*=" border-slate-700/"]):not(:where(.focus\:border-sky-500\/70:focus, .hover\:border-rose-500\/40:hover, .hover\:border-sky-400:hover, .hover\:border-sky-500\/50:hover)) {
+  border-color: var(--wd-outline);
+}
+
+.wd-root :is(.divide-slate-800, [class^="divide-slate-800/"], [class*=" divide-slate-800/"]) > :where(:not(:last-child)) {
+  border-color: var(--wd-divider);
+}
+
+/* 文字对比度与语义强调 */
+.wd-root .text-slate-100,
+.wd-root .text-slate-200 {
+  color: var(--wd-ink);
+}
+
+.wd-root .text-slate-300 {
+  color: var(--wd-body);
+}
+
+.wd-root .text-slate-400,
+.wd-root .text-slate-500 {
+  color: var(--wd-muted);
+}
+
+.wd-root.wd-light :is([class^="text-cyan-"], [class*=" text-cyan-"], [class^="text-sky-"], [class*=" text-sky-"]) {
+  color: #0369a1;
+}
+
+.wd-root.wd-light .text-rose-300,
+.wd-root.wd-light .text-rose-400 {
+  color: #be123c;
+}
+
+.wd-root.wd-light .text-emerald-300,
+.wd-root.wd-light .text-emerald-400 {
+  color: #047857;
+}
+
+.wd-root.wd-light .text-amber-100,
+.wd-root.wd-light .text-amber-200,
+.wd-root.wd-light .text-amber-300,
+.wd-root.wd-light .text-amber-400 {
+  color: #b45309;
+}
+
+.wd-root.wd-light .text-purple-300 {
+  color: #7e22ce;
+}
+
+.wd-root.wd-light .ai-quote-highlight {
+  color: #78350f;
+}
+
+.wd-root .hover\:bg-slate-800:hover,
+.wd-root .hover\:bg-slate-800\/30:hover,
+.wd-root .hover\:bg-slate-800\/35:hover,
+.wd-root .hover\:bg-slate-800\/40:hover,
+.wd-root .hover\:bg-slate-800\/50:hover,
+.wd-root .hover\:bg-slate-800\/60:hover,
+.wd-root .hover\:bg-slate-800\/70:hover,
+.wd-root .hover\:bg-slate-800\/80:hover,
+.wd-root .enabled\:hover\:bg-slate-800\/40:enabled:hover,
+.wd-root .hover\:bg-slate-900\/70:hover {
+  background-color: var(--wd-hover);
+}
+
+.wd-root.wd-light input,
+.wd-root.wd-light select,
+.wd-root.wd-light textarea {
+  color: var(--wd-ink);
+}
+
+.wd-root.wd-light input:not([type="checkbox"]):not([type="radio"]),
+.wd-root.wd-light select,
+.wd-root.wd-light textarea {
+  background-color: var(--wd-recess);
+}
+
+/* Shared motion rules. Keep the Shadow DOM copy scoped to its mount. */
+.wd-root {
+  --wd-ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --wd-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --wd-ease-press: cubic-bezier(0.2, 0, 0, 1);
+  --wd-dur-instant: 110ms;
+  --wd-dur-fast: 160ms;
+  --wd-dur-base: 220ms;
+  --wd-dur-flash: 420ms;
+}
+
+.wd-root :where(button, input, select, textarea, a[href], [role="button"], tr.cursor-pointer, .wd-interactive, .wd-pressable, .wd-action) {
+  transition-property: background-color, border-color, color, box-shadow, opacity;
+  transition-duration: var(--wd-dur-instant);
+  transition-timing-function: var(--wd-ease-press);
+}
+
+.wd-root :is(.wd-pressable, button.wd-action) {
+  transition-property: background-color, border-color, color, opacity, transform, box-shadow;
+}
+
+.wd-root :is(.wd-pressable, button.wd-action):active:not(:disabled) {
+  transform: scale(0.985);
+}
+
+@keyframes wdViewEnter {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes wdPanelEnter {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes wdEnterDown {
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes wdEnterPop {
+  from { opacity: 0; transform: translateY(-4px) scale(0.99); }
+  to { opacity: 1; transform: none; }
+}
+@keyframes wdEnterFade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes wdBadgePop {
+  from { opacity: 0; transform: scale(0.75); }
+  to { opacity: 1; transform: none; }
+}
+
+.wd-root .wd-view-enter { animation: wdViewEnter var(--wd-dur-base) var(--wd-ease-standard) both; }
+.wd-root .wd-enter-down { animation: wdEnterDown var(--wd-dur-base) var(--wd-ease-standard) both; }
+.wd-root .wd-panel-enter,
+.wd-root details[open] > :not(summary) { animation: wdPanelEnter var(--wd-dur-fast) var(--wd-ease-standard) both; }
+.wd-root .wd-enter-pop {
+  transform-origin: top center;
+  animation: wdEnterPop var(--wd-dur-fast) var(--wd-ease-standard) both;
+}
+.wd-root .wd-enter-fade { animation: wdEnterFade var(--wd-dur-fast) var(--wd-ease-standard) both; }
+.wd-root .wd-badge-pop { animation: wdBadgePop var(--wd-dur-fast) var(--wd-ease-standard) both; }
+
+.wd-root .wd-toast {
+  transition: opacity var(--wd-dur-base) var(--wd-ease-standard), transform var(--wd-dur-base) var(--wd-ease-standard);
+}
+.wd-root .wd-toast-open { opacity: 1; transform: translate(-50%, 0) scale(1); }
+.wd-root .wd-toast-closed { opacity: 0; transform: translate(-50%, 8px) scale(0.98); pointer-events: none; }
+
+/* Two names per theme restart a running flash without replacing its text node. */
+@keyframes wdNumPulseDark {
+  from { background-color: rgba(255, 255, 255, 0.11); }
+  to { background-color: transparent; }
+}
+@keyframes wdNumPulseDarkReplay {
+  from { background-color: rgba(255, 255, 255, 0.11); }
+  to { background-color: transparent; }
+}
+@keyframes wdNumPulseLight {
+  from { background-color: rgba(17, 19, 24, 0.08); }
+  to { background-color: transparent; }
+}
+@keyframes wdNumPulseLightReplay {
+  from { background-color: rgba(17, 19, 24, 0.08); }
+  to { background-color: transparent; }
+}
+
+.wd-root .wd-num-pulse {
+  border-radius: 4px;
+  animation: wdNumPulseDark var(--wd-dur-flash) var(--wd-ease-standard);
+}
+.wd-root .wd-num-pulse-replay { animation-name: wdNumPulseDarkReplay; }
+.wd-root.wd-light .wd-num-pulse { animation-name: wdNumPulseLight; }
+.wd-root.wd-light .wd-num-pulse-replay { animation-name: wdNumPulseLightReplay; }
+
+@keyframes wdSpin { to { transform: rotate(1turn); } }
+.wd-root .wd-spinner {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  flex: none;
+  border: 1.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 9999px;
+  animation: wdSpin 650ms linear infinite;
+}
+
+.wd-root details summary > svg {
+  transition: rotate var(--wd-dur-instant) var(--wd-ease-standard);
+}
+.wd-root details summary {
+  transition: color var(--wd-dur-instant) var(--wd-ease-press), background-color var(--wd-dur-instant) var(--wd-ease-press);
+}
+.wd-root input[type="checkbox"] {
+  transition: opacity var(--wd-dur-instant) var(--wd-ease-press), transform var(--wd-dur-instant) var(--wd-ease-press);
+}
+.wd-root input[type="checkbox"]:active:not(:disabled) { transform: scale(0.92); }
+
+@media (prefers-reduced-motion: reduce) {
+  .wd-root :is(.animate-spin, .animate-pulse) { animation: none; }
+  .wd-root {
+    --wd-dur-instant: 0.01ms;
+    --wd-dur-fast: 0.01ms;
+    --wd-dur-base: 0.01ms;
+    --wd-dur-flash: 0.01ms;
+  }
+  .wd-root.wd-light .wd-num-pulse,
+  .wd-root :is(.wd-view-enter, .wd-panel-enter, .wd-enter-down, .wd-enter-pop, .wd-enter-fade, .wd-badge-pop, .wd-num-pulse, .animate-pulse),
+  .wd-root details[open] > :not(summary) { animation: none; }
+  .wd-root .wd-spinner { animation: none; opacity: 0.6; }
+  .wd-root .wd-toast { transition: none; transform: translateX(-50%); }
+  .wd-root :is(.wd-pressable, button.wd-action, input[type="checkbox"]):active:not(:disabled) { transform: none; }
+  .wd-root .ai-quote-highlight { animation: none; background-color: rgba(245, 158, 11, 0.16); }
+}

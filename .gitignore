@@ -1,0 +1,19 @@
+# Dependencies & builds
+node_modules/
+dist/
+lib/
+release/
+*.tsbuildinfo
+
+# Local env, logs & editor files
+.env
+.env.*
+*.log
+.DS_Store
+Thumbs.db
+
+# Local eval artifacts, backups & internal handoff notes
+backup-desktop-package.json
+scripts/.eval-deepseek-result.json
+鲸盘-Codex*.md
+鲸盘-本地增量缓存大池规格-*.md
